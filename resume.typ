@@ -9,7 +9,7 @@
   author: (
     firstname: tr("Hariton", "Харитон"),
     lastname: tr("Pitsik", "Пицик"),
-    email: tr("pitsikhariton@yandex.ru", "pitsikhariton@yandex.ru"),
+    email: tr("pitsikhariton@gmail.com", "pitsikhariton@yandex.ru"),
     github: "haritonn",
     custom: ((text: "@hariton_p", icon: "telegram", link: "https://t.me/hariton_p"),),
     birth: "25.04.2005",
@@ -28,8 +28,9 @@
 = #tr("About Me", "О себе")
 
 #tr(
-  [Fourth-year computer science student passionate about machine learning, with a focus on NLP, LLMs, and information retrieval. Build Python/PyTorch pipelines, evaluate model quality, and teach ML in a student community. Open to ML engineering roles and internships.],
-  [Студент 4 курса, увлекаюсь машинным обучением, особенно NLP, LLM и информационным поиском. Разрабатываю пайплайны на Python и PyTorch, оцениваю качество моделей и преподаю ML в студенческом сообществе. Рассматриваю работу и стажировки в ML engineering.],
+  [Fourth-year computer science student passionate about machine learning, with a focus on NLP, LLMs, and information retrieval.
+  An active student who participates in university life and helps organize events. Open to ML engineering roles and internships.],
+  [Студент 4 курса, увлекаюсь машинным обучением, особенно NLP, LLM и информационным поиском. Активный студент, участвующий в жизни университета и помогающий организовать мероприятия. Рассматриваю работу и стажировки в ML engineering.],
 )
 
 = #tr("Skills", "Навыки")
@@ -37,7 +38,7 @@
 #resume-skill-item(tr("Programming languages", "Языки программирования"), ("Python", "SQL", "Rust", "Go"))
 #resume-skill-item("ML / DL", ("PyTorch", "Scikit-learn", "XGBoost", "CatBoost", "NumPy", "Pandas", "Polars"))
 #resume-skill-item("NLP / LLM", ("Transformers", "RAG", "Qdrant", "FAISS", "Ollama"))
-#resume-skill-item("Agentic systems", ("LangChain", "LangGraph", "LangSmith", "MCP"))
+#resume-skill-item("Agentic systems", ("LangChain", "LangGraph", "LangFuse", "LangSmith", "MCP"))
 #resume-skill-item(tr("Evaluation & experiments", "Оценка и эксперименты"), tr(
   ("Jupyter notebook", "ranx", "Optuna", "ClearML", "MLFlow"),
   ("Jupyter notebook", "ranx", "Optuna", "ClearML", "MLFlow"),
@@ -77,6 +78,25 @@
 
 #block(breakable: false, inset: (top: 3pt, bottom: 5pt))[
 #resume-entry(
+  title: "MAS Crawler",
+  location: [#github-link("haritonn/mas_crawler")],
+)
+#resume-item[#tr(
+  [
+    - Built an MVP for site-specific search: an LLM agent prepares a crawl plan from a URL and a user-defined goal; a Rust engine collects documents and builds a Tantivy/BM25 index. Integrated Python and Rust through PyO3 and orchestrated the pipeline with LangGraph.
+    - Implemented search-configuration comparison using nDCG, Precision, and Recall.
+    - Added the ability to export a complete search engine, including a Dockerfile and a FastAPI interface.
+  ],
+  [
+    - Разработал MVP поиска по сайту: LLM-агент формирует план обхода по URL и цели пользователя, Rust-движок собирает документы и строит индекс Tantivy/BM25. Связал Python и Rust через PyO3, организовал пайплайн в LangGraph.
+    - Реализовал сравнение поисковых конфигураций по nDCG, Precision и Recall.
+    - Добавил возможность экспорта полученной поисковой системы с Dockerfile и FastAPI интерфейсом.
+  ],
+)]
+]
+
+#block(breakable: false, inset: (top: 3pt, bottom: 5pt))[
+#resume-entry(
   title: tr("Local RAG for Scientific Papers", "Локальная RAG-система по научным статьям"),
   location: [#github-link("haritonn/qasper_rag_system")],
 )
@@ -84,12 +104,12 @@
   [
     - Built document question answering on QASPER: paragraph indexing, BGE/BM42 embeddings via FastEmbed, Qdrant hybrid retrieval with RRF, cross-encoder reranking, and local generation through Ollama/Qwen3 8B.
     - Evaluated within-paper retrieval on 888 of 1,005 validation questions: reranking raised MRR\@10 from 0.4313 to 0.5221 and Recall\@10 from 0.6932 to 0.7493.
-    - Separated retrieval and generation components behind interfaces; added source metadata in the CLI, unit/integration tests, GitHub Actions CI, and locked dependencies with uv.
+    - Separated retrieval and generation components behind interfaces; added source metadata in the CLI, unit/integration tests, GitHub Actions CI.
   ],
   [
     - Разработал вопросно-ответную систему на QASPER: индексация абзацев, BGE/BM42-эмбеддинги через FastEmbed, гибридный поиск Qdrant с RRF, cross-encoder reranking и локальная генерация через Ollama/Qwen3 8B.
     - Оценил поиск внутри статьи на 888 из 1 005 validation-вопросов: reranking повысил MRR\@10 с 0,4313 до 0,5221 и Recall\@10 с 0,6932 до 0,7493.
-    - Разделил компоненты поиска и генерации интерфейсами; добавил метаданные источников в CLI, модульные и интеграционные тесты, CI в GitHub Actions и фиксацию зависимостей через uv.
+    - Разделил компоненты поиска и генерации интерфейсами; добавил метаданные источников в CLI, модульные и интеграционные тесты, CI в GitHub Actions.
   ],
 )]
 ]
@@ -102,28 +122,13 @@
 #resume-item[#tr(
   [
     - Built search over 23,283 Europe PMC papers on training, recovery, and sports nutrition: weighted BM25, MedCPT/FAISS semantic search, and hybrid retrieval with RRF.
-    - Evaluated on 150 queries and 3,000 graded relevance judgments; BM25 reached test nDCG\@10 0.5019. Added Ollama/Qwen3 8B-assisted relevance labeling, a Streamlit UI, and GitHub Actions CI.
+    - Evaluated on 150 queries and 3,000 graded relevance judgments; BM25 reached test nDCG\@10 0.5019.
+    -Added Ollama/Qwen3 8B-assisted relevance labeling, a Streamlit UI, and GitHub Actions CI.
   ],
   [
     - Разработал поиск по 23 283 статьям Europe PMC о тренировках, восстановлении и спортивном питании: взвешенный BM25, семантический поиск MedCPT/FAISS и гибридный поиск с RRF.
-    - Оценил качество на 150 запросах и 3 000 оценках релевантности; BM25 достиг тестового nDCG\@10 = 0,5019. Добавил предварительную разметку через Ollama/Qwen3 8B, Streamlit-интерфейс и CI в GitHub Actions.
-  ],
-)]
-]
-
-#block(breakable: false, inset: (top: 3pt, bottom: 5pt))[
-#resume-entry(
-  title: "MAS Crawler (WIP)",
-  location: [#github-link("haritonn/mas_crawler")],
-)
-#resume-item[#tr(
-  [
-    - Built an MVP for site-specific search: an LLM agent prepares a crawl plan from a URL and a user-defined goal; a Rust engine collects documents and builds a Tantivy/BM25 index. Integrated Python and Rust through PyO3 and orchestrated the pipeline with LangGraph.
-    - Implemented search-configuration comparison using nDCG, Precision, and Recall; the next stage is an agent that runs experiments and selects settings based on relevance judgments.
-  ],
-  [
-    - Разработал MVP поиска по сайту: LLM-агент формирует план обхода по URL и цели пользователя, Rust-движок собирает документы и строит индекс Tantivy/BM25. Связал Python и Rust через PyO3, организовал пайплайн в LangGraph.
-    - Реализовал сравнение поисковых конфигураций по nDCG, Precision и Recall; следующий этап --- агент для проведения экспериментов и выбора настроек по оценкам релевантности.
+    - Оценил качество на 150 запросах и 3 000 оценках релевантности; BM25 достиг тестового nDCG\@10 = 0,5019.
+    - Добавил предварительную разметку через Ollama/Qwen3 8B, Streamlit-интерфейс и CI в GitHub Actions.
   ],
 )]
 ]
